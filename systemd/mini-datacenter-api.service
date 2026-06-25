@@ -1,0 +1,13 @@
+[Unit]
+Description=Mini Data Center FastAPI Service
+After=network.target
+
+[Service]
+User=vboxuser
+WorkingDirectory=/home/vboxuser/mini-datacenter-api
+ExecStart=/home/vboxuser/mini-datacenter-api/venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Data Center Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b0f14;
+            color: #e5e7eb;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 85px;
+            background: #070a0f;
+            border-right: 1px solid #1f2937;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 25px;
+            gap: 25px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .nav-item {
+            width: 48px;
+            height: 34px;
+            border-radius: 8px;
+            background: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .icon.active {
+            background: #312e81;
+            color: #c4b5fd;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .status {
+            background: #064e3b;
+            color: #6ee7b7;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.25);
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #f9fafb;
+        }
+
+        .card p {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .metric {
+            font-size: 34px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .green {
+            color: #34d399;
+        }
+
+        .blue {
+            color: #38bdf8;
+        }
+
+        .purple {
+            color: #a78bfa;
+        }
+
+        .wide {
+            grid-column: span 3;
+        }
+
+        button {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #6d28d9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        th {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #1f2937;
+            color: #d1d5db;
+        }
+
+        tr:hover {
+            background: #172033;
+        }
+
+        #output {
+            margin-top: 15px;
+            color: #d1d5db;
+        }
+
+        .small-label {
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wide {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <div class="logo">M</div>
+            <div class="icon active">MON</div>
+            <div class="icon">WEB</div>
+            <div class="icon">DB</div>
+            <div class="icon">API</div>
+            <div class="icon">LOG</div>
+        </div>
+
+        <div class="main">
+            <div class="topbar">
+                <h1>Mini Data Center Monitoring</h1>
+                <div class="status">Live Environment</div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Web Server</h3>
+                    <p>Nginx + FastAPI</p>
+                    <div class="metric blue">192.168.56.10</div>
+                    <p class="small-label">Frontend and API server</p>
+                </div>
+
+                <div class="card">
+                    <h3>Database Server</h3>
+                    <p>PostgreSQL</p>
+                    <div class="metric green">192.168.56.11</div>
+                    <p class="small-label">companydb / employees</p>
+                </div>
+
+                <div class="card">
+                    <h3>Management Server</h3>
+                    <p>Monitoring server</p>
+                    <div class="metric purple">192.168.56.12</div>
+                    <p class="small-label">Prometheus/Grafana later</p>
+                </div>
+
+                <div class="card">
+                    <h3>Database</h3>
+                    <p>Active database</p>
+                    <div class="metric green">companydb</div>
+                </div>
+
+                <div class="card">
+                    <h3>API Status</h3>
+                    <p>FastAPI backend</p>
+                    <div class="metric blue">Port 8000</div>
+                </div>
+
+                <div class="card">
+                    <h3>Web Status</h3>
+                    <p>Nginx frontend</p>
+                    <div class="metric purple">Port 80</div>
+                </div>
+
+                <div class="card wide">
+                     <h3>System Health Check</h3>
+                     <p>Check live status of FastAPI and PostgreSQL connection.</p>
+
+                     <button onclick="checkHealth()">Check System Health</button>
+
+                     <div id="health-output" style="margin-top: 15px;">
+                         Status not checked yet.
+                     </div>
+                </div>
+
+                <div class="card wide">
+                    <h3>Employee Data From PostgreSQL</h3>
+                    <p>Click the button to fetch live data from db-server through FastAPI.</p>
+
+                    <button onclick="loadEmployees()">Load Employees</button>
+
+                    <div id="output">Waiting for employee data...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>           
+    function checkHealth() {
+        document.getElementById("health-output").innerHTML = "Checking system health...";
+
+        Promise.all([
+            fetch("http://192.168.56.10:8000/health").then(function(response) {
+                return response.json();
+            }),
+            fetch("http://192.168.56.10:8000/db-health").then(function(response) {
+                return response.json();
+            })
+        ])
+        .then(function(results) {
+            const apiHealth = results[0];
+            const dbHealth = results[1];
+
+            let html = "";
+
+            html += "<table>";
+            html += "<tr><th>Service</th><th>Status</th><th>Server</th><th>IP</th></tr>";
+
+            html += "<tr>";
+            html += "<td>FastAPI</td>";
+            html += "<td>" + apiHealth.status + "</td>";
+            html += "<td>" + apiHealth.server + "</td>";
+            html += "<td>" + apiHealth.ip + "</td>";
+            html += "</tr>";
+
+            html += "<tr>";
+            html += "<td>PostgreSQL</td>";
+            html += "<td>" + dbHealth.status + "</td>";
+            html += "<td>" + dbHealth.server + "</td>";
+            html += "<td>" + dbHealth.ip + "</td>";
+            html += "</tr>";
+
+            html += "</table>";
+
+            document.getElementById("health-output").innerHTML = html;
+        })
+        .catch(function(error) {
+            document.getElementById("health-output").innerHTML =
+                "Health check failed: " + error;
+        });
+    }
+
+        function loadEmployees() {
+            document.getElementById("output").innerHTML = "Loading data from PostgreSQL...";
+
+            fetch("http://192.168.56.10:8000/employees")
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    const employees = data.employees;
+
+                    if (!employees || employees.length === 0) {
+                        document.getElementById("output").innerHTML = "No employee data found.";
+                        return;
+                    }
+
+                    let table = "<table>";
+                    table += "<tr>";
+
+                    Object.keys(employees[0]).forEach(function(column) {
+                        table += "<th>" + column + "</th>";
+                    });
+
+                    table += "</tr>";
+
+                    employees.forEach(function(employee) {
+                        table += "<tr>";
+
+                        Object.values(employee).forEach(function(value) {
+                            table += "<td>" + value + "</td>";
+                        });
+
+                        table += "</tr>";
+                    });
+
+                    table += "</table>";
+
+                    document.getElementById("output").innerHTML = table;
+                })
+                .catch(function(error) {
+                    document.getElementById("output").innerHTML =
+                        "Error loading data: " + error;
+                });
+        }
+    </script>
+</body>
+</html>
